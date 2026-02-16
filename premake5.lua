@@ -43,10 +43,10 @@ end
 function Llvm_config_cpp_flags()
 	if (LLVMIncludeDir ~= nil and LLVMIncludeDir ~= "") then externalincludedirs(LLVMIncludeDir) end
 	if ExpandLLVMConfig then
-		local output, e = os.outputof(LLVMConfig .. " --cppflags") -- -I$(LLVMIncludeDir) -D_FILE_OFFSET_BITS=64 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS
+		local output, e = os.outputof(LLVMConfig .. " --cxxflags") -- -I$(LLVMIncludeDir) -D_FILE_OFFSET_BITS=64 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS
 		buildoptions { output }
 	else
-		buildoptions { "$(shell %{LLVMConfig} --cppflags)" }
+		buildoptions { "$(shell %{LLVMConfig} --cxxflags)" }
 	end
 end
 
